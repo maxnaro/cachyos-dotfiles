@@ -25,7 +25,10 @@ WSL identity, so review it before use.
 Interactive Bash hands off to Fish when available. Bash and Fish attach to or
 start tmux on a terminal. Set `DOTFILES_NO_FISH=1` to stay in Bash, or
 `DOTFILES_NO_TMUX=1` to suppress automatic tmux. Setup does not change the login
-shell. Zsh retains CachyOS configuration when installed and adds shared helpers.
+shell. To use Fish as your login shell on a fresh install, install Fish,
+confirm `/usr/bin/fish` is listed in `/etc/shells`, run
+`chsh -s /usr/bin/fish`, then sign out and back in. Zsh retains CachyOS
+configuration when installed and adds shared helpers.
 Local additions belong in `~/.bashrc.local`, `~/.zshrc.local`, or
 `~/.config/fish/local.fish`.
 

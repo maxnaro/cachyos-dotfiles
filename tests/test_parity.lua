@@ -1,5 +1,6 @@
 local callbacks, rules, events = {}, {}, {}
 local monitors = {}
+local config
 local noop = function() end
 local function dispatchers()
     return setmetatable({}, { __index = function() return noop end })
@@ -8,7 +9,7 @@ end
 hl = {
     bind = noop,
     unbind = noop,
-    config = noop,
+    config = function(options) config = options end,
     on = function(name, fn)
         callbacks[name] = callbacks[name] or {}
         table.insert(callbacks[name], fn)
@@ -25,6 +26,7 @@ hl = {
 }
 
 dofile("desktop/.config/hypr/dotfiles-parity.lua")
+assert(config.input.follow_mouse == 1, "Windows should receive focus on hover")
 
 local key = callbacks["input.keyboard.key"][1]
 key(64, 0, 1)

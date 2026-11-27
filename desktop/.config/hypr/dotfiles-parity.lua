@@ -11,7 +11,7 @@ hl.config({
         gaps_out = 6,
         col = { active_border = "rgb(f4aa2b)", inactive_border = "rgb(644c2c)" },
     },
-    input = { follow_mouse = 0 },
+    input = { follow_mouse = 1 },
     misc = { focus_on_activate = true },
     cursor = { warp_on_monitor_change = 1 },
 })
