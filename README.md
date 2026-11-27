@@ -42,6 +42,8 @@ managed colours, 75% opacity, and JetBrainsMono RunCat v7 at 11pt. Install
 the RunCat font with the optional tmux plugin setup below. See the
 [Neovim theme guide](docs/neovim.md) and [desktop guide](docs/desktop.md) for
 live updates and the opt-in Noctalia dock.
+The [Windows-style desktop profile](docs/desktop-parity.md) uses Hyprland,
+Quickshell, and Vicinae with the shared WSL terminal appearance.
 
 ## tmux plugins
 

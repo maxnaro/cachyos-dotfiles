@@ -28,6 +28,7 @@ jobs:
       - name: Optional native checks
         run: |
           if command -v lua >/dev/null; then lua tests/test_dock.lua; fi
+          if command -v lua >/dev/null; then lua tests/test_parity.lua; fi
           if command -v nvim >/dev/null && nvim --headless -u NONE +'lua if vim.fn.has("nvim-0.11") == 0 then vim.cmd.cquit() end' +qa; then
             python3 nvim/.config/nvim/tests/dbml.py
           fi

@@ -12,7 +12,7 @@ usage() {
     cat <<'EOF'
 Usage: ./setup.sh [options]
   --dry-run             Preview all actions without writing files or networking
-  --only LIST           Comma-separated bash,fish,zsh,nvim,tmux,git,desktop profiles
+  --only LIST           Comma-separated bash,fish,zsh,nvim,tmux,git,desktop,desktop-parity profiles
                         Default: bash,fish,zsh,nvim,tmux; Git and desktop are opt-in
   --install-packages    Run sudo pacman -Syu --needed with packages/pacman.txt
   --with-prefix-help    Initialize and build tmux-prefix-help with Cargo
@@ -45,7 +45,7 @@ done
 [[ -n $profiles && $profiles != ,* && $profiles != *, && $profiles != *,,* ]] || die 'Empty profile in --only'
 IFS=, read -r -a selected <<< "$profiles"
 for profile in "${selected[@]}"; do
-    case "$profile" in bash|fish|zsh|nvim|tmux|git|desktop) ;; *) die "Unknown profile: $profile" ;; esac
+    case "$profile" in bash|fish|zsh|nvim|tmux|git|desktop|desktop-parity) ;; *) die "Unknown profile: $profile" ;; esac
 done
 sources=()
 destinations=()
@@ -63,9 +63,13 @@ shell_profiles=()
 for profile in "${selected[@]}"; do
     case "$profile" in
         bash|fish|zsh) shell_profiles+=("$profile"); theme=true ;;
-        nvim|tmux|desktop) theme=true ;;
+        nvim|tmux|desktop|desktop-parity) theme=true ;;
     esac
     case "$profile" in
+        fish)
+            add_link fish-parity/config.fish .config/fish/config.fish
+            add_link fish-parity/fish_prompt.fish .config/fish/functions/fish_prompt.fish
+            ;;
         bash)
             add_link bash/.bash_profile .bash_profile
             add_link bash/.blerc .blerc
@@ -80,6 +84,14 @@ for profile in "${selected[@]}"; do
             add_link tmux/.config/tmux .config/tmux
             ;;
         git) add_link git/.gitconfig .gitconfig ;;
+        desktop-parity)
+            add_link desktop/.config/quickshell/dotfiles-overlay .config/quickshell/dotfiles-overlay
+            add_link desktop/.config/hypr/dotfiles-parity.lua .config/hypr/dotfiles-parity.lua
+            add_link desktop/.config/hypr/hyprlock.conf .config/hypr/hyprlock.conf
+            add_link desktop/.config/hypr/hyprpaper.conf .config/hypr/hyprpaper.conf
+            add_link desktop/.config/vicinae/settings.json .config/vicinae/settings.json
+            add_link modules/theme/assets/coniston.jpg .local/share/wallpapers/dotfiles/coniston.jpg
+            ;;
         desktop)
             add_link desktop/.config/noctalia/config.toml .config/noctalia/config.toml
             add_link desktop/.config/hypr/dotfiles-dock.lua .config/hypr/dotfiles-dock.lua
@@ -107,7 +119,13 @@ for entry in data['files']:
 PYTHON
     ) || die 'Cannot read shell manifest; run git submodule update --init --recursive'
     while IFS=$'\t' read -r source target; do
-        [[ -n $source ]] && add_link "modules/shell/$source" "$target"
+        case "$target" in
+            .config/fish/config.fish)
+                add_link "modules/shell/$source" .config/dotfiles/fish-base.fish
+                ;;
+            .config/fish/functions/fish_prompt.fish|'') ;;
+            *) add_link "modules/shell/$source" "$target" ;;
+        esac
     done <<< "$entries"
 fi
 if $theme; then

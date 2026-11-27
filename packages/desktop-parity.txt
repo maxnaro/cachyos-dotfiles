@@ -1,0 +1,13 @@
+quickshell
+hyprlock
+hyprpaper
+hyprpolkitagent
+swaync
+wlogout
+pavucontrol
+playerctl
+brightnessctl
+grim
+slurp
+satty
+upower
