@@ -13,5 +13,8 @@
 [core]
 	editor = nvim
 
+[url "git@github.com:"]
+	pushInsteadOf = https://github.com/
+
 [include]
 	path = ~/.gitconfig.local
