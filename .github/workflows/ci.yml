@@ -1,0 +1,34 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    # setup.sh requires pacman, so run inside an Arch Linux container.
+    runs-on: ubuntu-24.04
+    container: archlinux:latest
+    timeout-minutes: 15
+    steps:
+      - name: Install dependencies
+        run: pacman -Syu --noconfirm --needed git python bash zsh fish
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Initialize submodules over HTTPS
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git submodule update --init nvim/.config/nvim
+      - name: Shell syntax
+        run: |
+          for f in setup.sh bash/.bashrc bash/.bash_profile bash/.bash_aliases common/.config/dotfiles/terminal.sh scripts/.scripts/auto_venv.sh; do
+            bash -n "$f"
+          done
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
