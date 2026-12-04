@@ -50,7 +50,7 @@ at its installed location, since configurations link back to it.
 | Bash | `.bashrc`, `.bash_profile`, `.inputrc`, `.blerc` |
 | Fish | `config.fish`, prompt and `conf.d` helpers, linked individually |
 | Zsh | `.zshrc`, keeping CachyOS completion, theme and suggestions |
-| Neovim | `.config/nvim`, including the existing plugin lockfile |
+| Neovim | `.config/nvim`, the [nvim-config](https://github.com/maxnaro/nvim-config) submodule (initialized by setup when missing) |
 | tmux | `.config/tmux`, Alt navigation and OSC 52 clipboard |
 | Git (opt-in) | `.gitconfig`, retaining the identity from the WSL repo |
 

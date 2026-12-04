@@ -75,6 +75,18 @@ class DotfilesTests(unittest.TestCase):
         self.assertEqual(cargo_args[:3], ["build", "--release", "--locked"])
         self.assertIn(str(ROOT / "tmux/.config/tmux/plugins/tmux-prefix-help/Cargo.toml"), cargo_args)
 
+    def test_nvim_is_a_submodule_and_linked(self):
+        gitmodules = (ROOT / ".gitmodules").read_text()
+        self.assertIn("path = nvim/.config/nvim", gitmodules)
+        self.assertIn("url = https://github.com/maxnaro/nvim-config.git", gitmodules)
+        nvim = ROOT / "nvim/.config/nvim"
+        if (nvim / "init.lua").exists():
+            self.setup("--only", "nvim")
+            self.assertEqual((self.home / ".config/nvim").resolve(), nvim.resolve())
+        else:
+            result = self.setup("--only", "nvim", "--dry-run")
+            self.assertIn("nvim-config submodule", result.stdout)
+
     @unittest.skipUnless(shutil.which("zsh"), "Zsh is unavailable")
     def test_zsh_runs_greeter(self):
         self.setup("--only", "zsh")

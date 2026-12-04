@@ -66,7 +66,20 @@ for profile in "${selected[@]}"; do
                 add_link "fish/$relative" "$relative"
             done < <(find "$DOTFILES_DIR/fish" -type f -print0)
             ;;
-        nvim|tmux) add_link "$profile/.config/$profile" ".config/$profile" ;;
+        nvim)
+            # Neovim config lives in the maxnaro/nvim-config submodule.
+            nvim_dir=nvim/.config/nvim
+            if [[ ! -f "$DOTFILES_DIR/$nvim_dir/init.lua" ]]; then
+                if $dry_run; then
+                    printf 'Would initialize the nvim-config submodule.\n'
+                else
+                    command -v git >/dev/null || die 'Initializing the nvim-config submodule requires Git'
+                    git -C "$DOTFILES_DIR" submodule update --init -- "$nvim_dir"
+                fi
+            fi
+            add_link "$nvim_dir" .config/nvim
+            ;;
+        tmux) add_link tmux/.config/tmux .config/tmux ;;
         git) add_link git/.gitconfig .gitconfig ;;
     esac
 done
